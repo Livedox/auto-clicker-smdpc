@@ -125,7 +125,7 @@ const TOTAL_VIRTUAL_KEYS: usize = {
     count
 };
 
-pub const FLAT_VIRTUAL_KEYS: [&'static VirtualKeyDef; TOTAL_VIRTUAL_KEYS] = {
+pub const FLAT_VIRTUAL_KEYS: [&VirtualKeyDef; TOTAL_VIRTUAL_KEYS] = {
     let mut arr = [&KEYBOARD_ROWS[0].keys[0]; TOTAL_VIRTUAL_KEYS];
     let mut idx = 0;
     let mut r = 0;

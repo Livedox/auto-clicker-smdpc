@@ -240,18 +240,17 @@ pub fn spawn_global_hook(
             let mut last_move_time = last_move_time.lock().unwrap_or_else(|e| e.into_inner());
 
             if shared.picking_location.load(Ordering::SeqCst) {
-                if event.event_type == EventType::MousePressed {
-                    if let Some(m) = &event.mouse {
+                if event.event_type == EventType::MousePressed
+                    && let Some(m) = &event.mouse {
                         shared.picking_location.store(false, Ordering::SeqCst);
                         let _ = tx.send(RunnerMsg::LocationPicked(m.x, m.y));
                     }
-                }
                 return;
             }
 
-            if event.event_type == EventType::KeyPressed {
-                if let Some(kb) = &event.keyboard {
-                    if let Ok(hk) = hotkeys.lock() {
+            if event.event_type == EventType::KeyPressed
+                && let Some(kb) = &event.keyboard
+                    && let Ok(hk) = hotkeys.lock() {
                         let live_active = shared.live.is_active();
 
                         if kb.key == hk.live_play {
@@ -272,8 +271,6 @@ pub fn spawn_global_hook(
                             return;
                         }
                     }
-                }
-            }
 
             if !shared.recording.load(Ordering::SeqCst) {
                 *last_time = Instant::now();

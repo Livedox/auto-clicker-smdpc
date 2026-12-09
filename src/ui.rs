@@ -109,6 +109,7 @@ fn render_checkbox(
     frame.render_widget(cb, area);
 }
 
+#[allow(clippy::too_many_arguments)]
 fn render_button(
     frame: &mut Frame,
     hit_boxes: &mut Vec<(Rect, TargetAction)>,
