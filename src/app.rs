@@ -1,11 +1,11 @@
-use std::{collections::HashSet, sync::{atomic::{AtomicBool, AtomicU64, Ordering}, mpsc::Sender, Arc, Mutex}, time::Duration};
+use std::{sync::{atomic::Ordering, mpsc::Sender, Arc, Mutex}, time::Duration};
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers, MouseButton, MouseEvent, MouseEventKind};
 use monio::{Button, Key};
 use ratatui::layout::{Position, Rect};
 use rustc_hash::FxHashSet;
 use tui_input::{backend::crossterm::EventHandler, Input};
 
-use crate::{recorder::{GlobalHotkeys, MainClickerConfig, SafeInputGuard, Shared, spawn_live_runner, spawn_main_clicker, spawn_preview_runner}, types::{Action, ActiveScreen, ClickActionType, GlobalHotkeyCmd, HotkeySlot, RecordedStep, RunnerMsg, TargetAction}};
+use crate::{recorder::{GlobalHotkeys, MainClickerConfig, Shared, spawn_live_runner, spawn_main_clicker, spawn_preview_runner}, types::{Action, ActiveScreen, ClickActionType, GlobalHotkeyCmd, HotkeySlot, RecordedStep, RunnerMsg, TargetAction}};
 
 const MAX_INPUT_DIGITS: usize = 6;
 

@@ -1,7 +1,7 @@
-use std::{io, panic, sync::{atomic::{AtomicBool, Ordering}, mpsc, Arc, Mutex}, time::Duration,};
+use std::{io, panic, sync::{mpsc, Arc, Mutex}, time::Duration,};
 use crossterm::{event::{self, DisableMouseCapture, EnableMouseCapture, Event}, execute};
 use tui_input::Input;
-use crate::{app::App, recorder::{GlobalHotkeys, SafeInputGuard, Shared, spawn_global_hook}, types::RunnerMsg, ui::draw};
+use crate::{app::App, recorder::{GlobalHotkeys, Shared, spawn_global_hook}, types::RunnerMsg, ui::draw};
 
 pub mod app;
 pub mod ui;

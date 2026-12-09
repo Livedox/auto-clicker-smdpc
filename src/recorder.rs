@@ -1,4 +1,4 @@
-use std::{collections::HashSet, sync::{atomic::{AtomicBool, AtomicU64, Ordering}, mpsc::Sender, Arc, Mutex}, thread, time::{Duration, Instant, SystemTime, UNIX_EPOCH}};
+use std::{sync::{atomic::{AtomicBool, AtomicU64, Ordering}, mpsc::Sender, Arc, Mutex}, thread, time::{Duration, Instant, SystemTime, UNIX_EPOCH}};
 use active_win_pos_rs::get_active_window;
 use monio::{key_press, key_release, mouse_move, mouse_press, mouse_release, Button, Event as MonioEvent, EventType, Key};
 use rustc_hash::FxHashSet;
